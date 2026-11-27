@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../dialogs/add_responsavel_dialog.dart';
@@ -7,6 +6,7 @@ import '../models/projeto.dart';
 import '../services/auth_service.dart';
 import '../services/etapas_repository.dart';
 import '../theme/app_theme.dart';
+import '../widgets/foto_provider.dart';
 
 /// Equivalente a EtapasActivity / activity_etapas.xml: carrega, exibe e
 /// permite editar uma etapa existente (nome, descrição, concluído,
@@ -203,11 +203,8 @@ class _EtapaDetalheScreenState extends State<EtapaDetalheScreen> {
           Card(
             child: ListTile(
               leading: CircleAvatar(
-                backgroundImage:
-                    (_respFotoUrl != null && _respFotoUrl!.isNotEmpty)
-                        ? CachedNetworkImageProvider(_respFotoUrl!)
-                        : null,
-                child: (_respFotoUrl == null || _respFotoUrl!.isEmpty)
+                backgroundImage: fotoProvider(_respFotoUrl),
+                child: fotoProvider(_respFotoUrl) == null
                     ? const Icon(Icons.person)
                     : null,
               ),

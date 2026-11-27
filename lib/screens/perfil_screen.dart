@@ -1,12 +1,12 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../dialogs/editar_perfil_dialog.dart';
 import '../models/usuario.dart';
 import '../services/auth_service.dart';
 import '../services/conta_service.dart';
-import '../services/storage_service.dart';
+import '../services/foto_service.dart';
 import '../services/usuarios_repository.dart';
 import '../theme/app_theme.dart';
+import '../widgets/foto_provider.dart';
 
 /// Equivalente a PerfilFragment / fragment_perfil.xml.
 class PerfilScreen extends StatefulWidget {
@@ -19,7 +19,7 @@ class PerfilScreen extends StatefulWidget {
 class _PerfilScreenState extends State<PerfilScreen> {
   final _authService = AuthService();
   final _usuariosRepository = UsuariosRepository();
-  final _storageService = StorageService();
+  final _fotoService = FotoService();
   final _contaService = ContaService();
 
   Usuario? _usuario;
@@ -57,7 +57,7 @@ class _PerfilScreenState extends State<PerfilScreen> {
 
       String? fotoUrl = usuario.fotoUrl;
       if (resultado.novaFoto != null) {
-        fotoUrl = await _storageService.enviarFotoPerfil(uid, resultado.novaFoto!);
+        fotoUrl = await _fotoService.codificar(resultado.novaFoto!);
       }
 
       final atualizado = Usuario(
@@ -198,10 +198,8 @@ class _PerfilScreenState extends State<PerfilScreen> {
             child: CircleAvatar(
               radius: 60,
               backgroundColor: Colors.grey.shade300,
-              backgroundImage: (usuario?.fotoUrl != null && usuario!.fotoUrl!.isNotEmpty)
-                  ? CachedNetworkImageProvider(usuario.fotoUrl!) as ImageProvider
-                  : null,
-              child: (usuario?.fotoUrl == null || usuario!.fotoUrl!.isEmpty)
+              backgroundImage: fotoProvider(usuario?.fotoUrl),
+              child: fotoProvider(usuario?.fotoUrl) == null
                   ? const Icon(Icons.person, size: 60, color: Colors.white)
                   : null,
             ),

@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../models/usuario.dart';
+import '../widgets/foto_provider.dart';
 import '../widgets/telefone_formatter.dart';
 
 class PerfilFormResult {
@@ -44,7 +44,7 @@ Future<PerfilFormResult?> mostrarDialogEditarPerfil(
                 GestureDetector(
                   onTap: () async {
                     final picker = ImagePicker();
-                    final imagem = await picker.pickImage(source: ImageSource.gallery);
+                    final imagem = await picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300, imageQuality: 70);
                     if (imagem != null) setState(() => novaFoto = File(imagem.path));
                   },
                   child: CircleAvatar(
@@ -52,11 +52,8 @@ Future<PerfilFormResult?> mostrarDialogEditarPerfil(
                     backgroundColor: Colors.grey.shade300,
                     backgroundImage: novaFoto != null
                         ? FileImage(novaFoto!)
-                        : (usuario.fotoUrl != null && usuario.fotoUrl!.isNotEmpty)
-                            ? CachedNetworkImageProvider(usuario.fotoUrl!) as ImageProvider
-                            : null,
-                    child: (novaFoto == null &&
-                            (usuario.fotoUrl == null || usuario.fotoUrl!.isEmpty))
+                        : fotoProvider(usuario.fotoUrl),
+                    child: (novaFoto == null && fotoProvider(usuario.fotoUrl) == null)
                         ? const Icon(Icons.add_a_photo, size: 30)
                         : null,
                   ),

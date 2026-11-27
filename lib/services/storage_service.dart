@@ -19,25 +19,23 @@ class StorageService {
     return ref.getDownloadURL();
   }
 
-  /// Apaga a foto de perfil do usuário. Se o arquivo não existir, ignora.
-  Future<void> excluirFotoPerfil(String uid) async {
-    try {
-      await _storage.ref('FotosPerfil').child('$uid.jpg').delete();
-    } on FirebaseException catch (e) {
-      if (e.code != 'object-not-found') rethrow;
-    }
-  }
-
-  /// Apaga uma foto a partir da URL de download salva no banco (usado para as
-  /// fotos de equipe). Se o arquivo não existir mais, ignora.
+  /// Apaga um arquivo a partir da URL de download. Ignora URL vazia e
+  /// arquivo que já não existe.
   Future<void> excluirPorUrl(String? url) async {
     if (url == null || url.isEmpty) return;
     try {
       await _storage.refFromURL(url).delete();
     } on FirebaseException catch (e) {
       if (e.code != 'object-not-found') rethrow;
-    } on ArgumentError {
-      // URL que não pertence ao Storage do projeto: nada a apagar.
+    }
+  }
+
+  /// Apaga a foto de perfil do usuário (se existir).
+  Future<void> excluirFotoPerfil(String uid) async {
+    try {
+      await _storage.ref('FotosPerfil').child('$uid.jpg').delete();
+    } on FirebaseException catch (e) {
+      if (e.code != 'object-not-found') rethrow;
     }
   }
 }

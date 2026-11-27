@@ -1,8 +1,8 @@
 import 'dart:io';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../models/equipe.dart';
+import '../widgets/foto_provider.dart';
 import '../widgets/telefone_formatter.dart';
 
 class EquipeFormResult {
@@ -37,7 +37,7 @@ Future<EquipeFormResult?> mostrarDialogAddEditarEquipe(
                 GestureDetector(
                   onTap: () async {
                     final picker = ImagePicker();
-                    final imagem = await picker.pickImage(source: ImageSource.gallery);
+                    final imagem = await picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300, imageQuality: 70);
                     if (imagem != null) {
                       setState(() => novaFoto = File(imagem.path));
                     }
@@ -47,14 +47,9 @@ Future<EquipeFormResult?> mostrarDialogAddEditarEquipe(
                     backgroundColor: Colors.grey.shade300,
                     backgroundImage: novaFoto != null
                         ? FileImage(novaFoto!)
-                        : (equipeExistente?.fotoUrl != null &&
-                                equipeExistente!.fotoUrl!.isNotEmpty)
-                            ? CachedNetworkImageProvider(equipeExistente.fotoUrl!)
-                                as ImageProvider
-                            : null,
+                        : fotoProvider(equipeExistente?.fotoUrl),
                     child: (novaFoto == null &&
-                            (equipeExistente?.fotoUrl == null ||
-                                equipeExistente!.fotoUrl!.isEmpty))
+                            fotoProvider(equipeExistente?.fotoUrl) == null)
                         ? const Icon(Icons.add_a_photo, size: 30)
                         : null,
                   ),

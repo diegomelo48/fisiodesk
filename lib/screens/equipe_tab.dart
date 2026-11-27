@@ -3,7 +3,7 @@ import '../dialogs/add_equipe_dialog.dart';
 import '../models/equipe.dart';
 import '../services/auth_service.dart';
 import '../services/equipe_repository.dart';
-import '../services/storage_service.dart';
+import '../services/foto_service.dart';
 import '../widgets/equipe_card.dart';
 
 /// Equivalente a EquipeFragment / fragment_equipe.xml: lista da equipe do
@@ -18,7 +18,7 @@ class EquipeTab extends StatefulWidget {
 class _EquipeTabState extends State<EquipeTab> {
   final _authService = AuthService();
   final _equipeRepository = EquipeRepository();
-  final _storageService = StorageService();
+  final _fotoService = FotoService();
 
   List<Equipe> _lista = [];
   bool _carregando = true;
@@ -53,7 +53,7 @@ class _EquipeTabState extends State<EquipeTab> {
     final idMembro = existente?.id ?? DateTime.now().millisecondsSinceEpoch.toString();
 
     if (resultado.novaFoto != null) {
-      fotoUrl = await _storageService.enviarFotoEquipe(idMembro, resultado.novaFoto!);
+      fotoUrl = await _fotoService.codificar(resultado.novaFoto!);
     }
 
     final equipe = Equipe(

@@ -1,4 +1,3 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import '../dialogs/editar_projeto_dialog.dart';
 import '../models/etapa.dart';
@@ -7,6 +6,7 @@ import '../services/equipe_repository.dart';
 import '../services/etapas_repository.dart';
 import '../services/projetos_repository.dart';
 import '../theme/app_theme.dart';
+import '../widgets/foto_provider.dart';
 import '../widgets/etapa_card.dart';
 import 'etapa_detalhe_screen.dart';
 import 'nova_etapa_screen.dart';
@@ -222,10 +222,8 @@ class _DetalhesProjetoScreenState extends State<DetalhesProjetoScreen> {
             Card(
               child: ListTile(
                 leading: CircleAvatar(
-                  backgroundImage: (_fotoResponsavel != null && _fotoResponsavel!.isNotEmpty)
-                      ? CachedNetworkImageProvider(_fotoResponsavel!)
-                      : null,
-                  child: (_fotoResponsavel == null || _fotoResponsavel!.isEmpty)
+                  backgroundImage: fotoProvider(_fotoResponsavel),
+                  child: fotoProvider(_fotoResponsavel) == null
                       ? const Icon(Icons.person)
                       : null,
                 ),

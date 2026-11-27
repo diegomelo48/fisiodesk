@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import '../models/usuario.dart';
 import '../services/auth_service.dart';
-import '../services/storage_service.dart';
+import '../services/foto_service.dart';
 import '../services/usuarios_repository.dart';
 import '../theme/app_theme.dart';
 import '../widgets/telefone_formatter.dart';
@@ -23,7 +23,7 @@ class _CadastroScreenState extends State<CadastroScreen> {
   final _senhaController = TextEditingController();
 
   final _authService = AuthService();
-  final _storageService = StorageService();
+  final _fotoService = FotoService();
   final _usuariosRepository = UsuariosRepository();
 
   File? _foto;
@@ -31,7 +31,7 @@ class _CadastroScreenState extends State<CadastroScreen> {
 
   Future<void> _selecionarFoto() async {
     final picker = ImagePicker();
-    final imagem = await picker.pickImage(source: ImageSource.gallery);
+    final imagem = await picker.pickImage(source: ImageSource.gallery, maxWidth: 300, maxHeight: 300, imageQuality: 70);
     if (imagem != null) {
       setState(() => _foto = File(imagem.path));
     }
@@ -57,7 +57,7 @@ class _CadastroScreenState extends State<CadastroScreen> {
 
       String? fotoUrl;
       if (_foto != null) {
-        fotoUrl = await _storageService.enviarFotoPerfil(uid, _foto!);
+        fotoUrl = await _fotoService.codificar(_foto!);
       }
 
       final usuario = Usuario(

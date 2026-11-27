@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../models/equipe.dart';
 import '../theme/app_theme.dart';
+import 'foto_provider.dart';
 
 /// Equivalente a item_equipe.xml + EquipeAdapter (clique no email abre app
 /// de email, clique no telefone abre discador, menu com editar/excluir).
@@ -30,18 +30,13 @@ class EquipeCard extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         child: Row(
           children: [
-            ClipOval(
-              child: equipe.fotoUrl != null && equipe.fotoUrl!.isNotEmpty
-                  ? CachedNetworkImage(
-                      imageUrl: equipe.fotoUrl!,
-                      width: 60,
-                      height: 60,
-                      fit: BoxFit.cover,
-                      placeholder: (_, __) => const CircleAvatar(radius: 30),
-                      errorWidget: (_, __, ___) =>
-                          const CircleAvatar(radius: 30, child: Icon(Icons.person)),
-                    )
-                  : const CircleAvatar(radius: 30, child: Icon(Icons.person)),
+            CircleAvatar(
+              radius: 30,
+              backgroundColor: Colors.grey.shade300,
+              backgroundImage: fotoProvider(equipe.fotoUrl),
+              child: fotoProvider(equipe.fotoUrl) == null
+                  ? const Icon(Icons.person)
+                  : null,
             ),
             const SizedBox(width: 10),
             Expanded(

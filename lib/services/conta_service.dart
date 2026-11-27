@@ -2,7 +2,6 @@ import 'auth_service.dart';
 import 'equipe_repository.dart';
 import 'etapas_repository.dart';
 import 'projetos_repository.dart';
-import 'storage_service.dart';
 import 'usuarios_repository.dart';
 
 /// Exclusão definitiva da conta, exigida pela App Store (diretriz 5.1.1(v)).
@@ -10,7 +9,7 @@ import 'usuarios_repository.dart';
 /// Ordem das operações (importante):
 ///  1. Reautentica com a senha. Se a senha estiver errada, falha aqui e
 ///     NADA é apagado.
-///  2. Apaga os dados do usuário no Realtime Database e no Storage. Isso vem
+///  2. Apaga os dados do usuário no Realtime Database. Isso vem
 ///     antes de apagar o login porque as regras do banco normalmente exigem
 ///     usuário autenticado para escrever/remover.
 ///  3. Por último, exclui o usuário do Firebase Authentication.
@@ -20,7 +19,6 @@ class ContaService {
   final _projetos = ProjetosRepository();
   final _etapas = EtapasRepository();
   final _equipe = EquipeRepository();
-  final _storage = StorageService();
 
   Future<void> excluirConta({required String senha}) async {
     final uid = _auth.uidAtual;
@@ -49,15 +47,11 @@ class ContaService {
       await _projetos.excluir(projeto.id);
     }
 
-    // 2c) Equipe (registros + fotos).
+    // 2c) Equipe (as fotos ficam no próprio registro).
     final equipe = await _equipe.buscarEquipeUmaVez(uid);
-    for (final membro in equipe) {
-      await _storage.excluirPorUrl(membro.fotoUrl);
-    }
     await _equipe.excluirTodaEquipe(uid);
 
-    // 2d) Perfil (registro + foto).
-    await _storage.excluirFotoPerfil(uid);
+    // 2d) Perfil (a foto fica no próprio registro).
     await _usuarios.excluir(uid);
 
     // 3) Remove o login. Também encerra a sessão neste aparelho.
