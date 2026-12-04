@@ -47,7 +47,7 @@ class _ErroInicializacaoApp extends StatelessWidget {
                   const SizedBox(height: 12),
                   const Text(
                       'Confira a configuração da plataforma em lib/firebase_options.dart '
-                      '(rode "flutterfire configure" e marque Web).'),
+                      '(rode "flutterfire configure" para a plataforma que falhou).'),
                 ],
               ),
             ),

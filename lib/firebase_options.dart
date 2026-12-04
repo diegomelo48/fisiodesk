@@ -1,15 +1,11 @@
-// Gerado manualmente a partir do google-services.json enviado (projeto
-// Firebase "natasha-ec058"). Isso substitui o que o comando
-// `flutterfire configure` geraria automaticamente.
+// Opções do Firebase para o projeto "natasha-ec058".
 //
-// IMPORTANTE:
-// - Só temos a configuração ANDROID (é tudo que veio no google-services.json).
-// - Se o app também vai rodar em iOS ou Web, rode `flutterfire configure`
-//   de verdade com a CLI do FlutterFire (https://firebase.google.com/docs/flutter/setup)
-//   para gerar as opções de iOS/Web e substituir os blocos marcados abaixo.
-// - O arquivo google-services.json original foi copiado para
-//   android/app/google-services.json (necessário para o build nativo Android
-//   além destas opções em Dart).
+// - Android: extraído de android/app/google-services.json (app
+//   devdiego.julio.fisiodesk).
+// - iOS: extraído de ios/Runner/GoogleService-Info.plist (bundle
+//   devdiego.julio.fisiodesk).
+// - Web: ainda não configurado. Para usar Web, rode `flutterfire configure`
+//   e marque Web (ou preencha o bloco `web` abaixo).
 import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, kIsWeb, TargetPlatform;
@@ -26,11 +22,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions não foi configurado para iOS. '
-          'Rode `flutterfire configure` para gerar as opções de iOS '
-          '(precisa do GoogleService-Info.plist do projeto natasha-ec058).',
-        );
+        return ios;
       default:
         throw UnsupportedError(
           'DefaultFirebaseOptions não suporta esta plataforma.',
@@ -38,13 +30,22 @@ class DefaultFirebaseOptions {
     }
   }
 
-  // Extraído de google-services.json (client[0], project_info)
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyA8UwW24fK-AHws6-L1V2T5lt-m1Oinpt4',
-    appId: '1:632613605028:android:ea53e1457fd2b2df466031',
+    appId: '1:632613605028:android:43f879799adb4af8466031',
     messagingSenderId: '632613605028',
     projectId: 'natasha-ec058',
     databaseURL: 'https://natasha-ec058-default-rtdb.firebaseio.com',
     storageBucket: 'natasha-ec058.appspot.com',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyCJWJ2N1_pwLWJpqGaZGT0xaHb2_lG7-Ug',
+    appId: '1:632613605028:ios:9ae51f25f4b397d6466031',
+    messagingSenderId: '632613605028',
+    projectId: 'natasha-ec058',
+    databaseURL: 'https://natasha-ec058-default-rtdb.firebaseio.com',
+    storageBucket: 'natasha-ec058.appspot.com',
+    iosBundleId: 'devdiego.julio.fisiodesk',
   );
 }
